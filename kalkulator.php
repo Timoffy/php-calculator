@@ -19,32 +19,36 @@
             <option value="div" name="div">/</option>
         </select><br><br>
         <input type="number" placeholder="Second number" name="snum"><br><br>
-        <input type="submit" placeholder="First number">
+        <input type="submit" value="Send">
     </form>
     <?php
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        $fnum = $_POST["fnum"];
-        $snum = $_POST["snum"];
+        $fnum = (float)$_POST["fnum"];
+        $snum = (float)$_POST["snum"];
         $select = $_POST["select"];
         if ($select == "add") {
             $result = $fnum + $snum;
-            echo $result;
+            echo "<h2>Result: " . $result . "</h2>";
         } else if ($select == "sub") {
             $result = $fnum - $snum;
-            echo $result;
+            echo "<h2>Result: " . $result . "</h2>";
         } else if ($select == "mul") {
             $result = $fnum * $snum;
-            echo $result;
+            echo "<h2>Result: " . $result . "</h2>";
         } else if ($select == "div") {
             if ($snum == 0) {
                 echo "Error! Division by zero.";
             } else {
                 $result = $fnum / $snum;
-                echo $result;
+                echo "<h2>Result: " . $result . "</h2>";
             }
         }
+    } else{
+        echo "Please enter numbers and select an operation.";
     }
     ?>
 </body>
 
 </html>
+
+<!-- My second php prject, now we have php,html calculator, thanks for testing my code )-->
